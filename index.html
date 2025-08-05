@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VersVibe- Advanced Music Streaming</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Particle Background -->
+    <div class="particle-container" id="particleContainer"></div>
+
+    <!-- Voice Command Indicator -->
+    <div class="voice-indicator" id="voiceIndicator">
+        <div class="voice-pulse"></div>
+        <i class="fas fa-microphone"></i>
+        <span>Listening...</span>
+    </div>
+
+    <!-- Songs List View -->
+    <div class="songs-view" id="songsView">
+        <div class="app-container">
+            <!-- Left Sidebar - BEATSYNC -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h1>VersVibe</h1>
+                    <div class="ai-mood-indicator">
+                        <div class="mood-pulse"></div>
+                        <span id="currentMood">Energetic</span>
+                    </div>
+                </div>
+                
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class="fas fa-user"></i>
+                        <div class="status-indicator online"></div>
+                    </div>
+                    <div class="user-info">
+                        <span>Name</span>
+                        <div class="listening-streak">🔥 7 day streak</div>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <div class="nav-section">
+                        <h3>Explore music</h3>
+                        <ul>
+                            <li class="active" data-section="all">
+                                <i class="fas fa-home"></i> 
+                                <span>All</span>
+                                <div class="nav-glow"></div>
+                            </li>
+                            <li data-section="trending">
+                                <i class="fas fa-chart-line"></i> 
+                                <span>Trending</span>
+                                <div class="nav-glow"></div>
+                            </li>
+                            <li data-section="popular">
+                                <i class="fas fa-star"></i> 
+                                <span>Popular</span>
+                                <div class="nav-glow"></div>
+                            </li>
+                            <li data-section="liked">
+                                <i class="fas fa-heart"></i> 
+                                <span>Your Liked</span>
+                                <div class="nav-glow"></div>
+                            </li>
+                            <li data-section="ai-generated">
+                                <i class="fas fa-robot"></i> 
+                                <span>AI Generated</span>
+                                <div class="nav-glow"></div>
+                                <div class="new-badge">NEW</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="nav-section">
+                        <h3>Smart Features</h3>
+                        <ul>
+                            <li data-section="focus-mode">
+                                <i class="fas fa-brain"></i> 
+                                <span>Focus Mode</span>
+                                <div class="nav-glow"></div>
+                            </li>
+                            <li data-section="sleep-timer">
+                                <i class="fas fa-moon"></i> 
+                                <span>Sleep Timer</span>
+                                <div class="nav-glow"></div>
+                            </li>
+                            <li data-section="voice-control">
+                                <i class="fas fa-microphone"></i> 
+                                <span>Voice Control</span>
+                                <div class="nav-glow"></div>
+                            </li>
+                            <li data-section="social-rooms">
+                                <i class="fas fa-users"></i> 
+                                <span>Listening Rooms</span>
+                                <div class="nav-glow"></div>
+                                <div class="live-indicator">LIVE</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="nav-section">
+                        <h3>Services</h3>
+                        <ul>
+                            <li data-section="app">
+                                <i class="fas fa-mobile-alt"></i> 
+                                <span>Get the App</span>
+                                <div class="nav-glow"></div>
+                            </li>
+                            <li data-section="premium">
+                                <i class="fas fa-crown"></i> 
+                                <span>Premium</span>
+                                <div class="nav-glow"></div>
+                            </li>
+                            <li data-section="settings">
+                                <i class="fas fa-cog"></i> 
+                                <span>Settings</span>
+                                <div class="nav-glow"></div>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+
+                <!-- Smart EQ Visualizer -->
+                <div class="smart-eq">
+                    <h4>Smart EQ</h4>
+                    <div class="eq-bars">
+                        <div class="eq-bar" style="height: 60%"></div>
+                        <div class="eq-bar" style="height: 80%"></div>
+                        <div class="eq-bar" style="height: 40%"></div>
+                        <div class="eq-bar" style="height: 90%"></div>
+                        <div class="eq-bar" style="height: 70%"></div>
+                    </div>
+                    <span>Auto-tuned for your ears</span>
+                </div>
+            </aside>
+
+            <!-- Main Content - STREAM -->
+            <main class="main-content">
+                <header class="stream-header">
+                    <div class="header-left">
+                        <h1>STREAM</h1>
+                        <div class="ai-suggestions">
+                            <i class="fas fa-magic"></i>
+                            <span>AI suggests: Chill Vibes for your mood</span>
+                        </div>
+                    </div>
+                    <div class="stream-controls">
+                        <div class="time-weather">
+                            <span id="currentTime">2:34 PM</span>
+                            <span id="currentWeather">☀️ 72°F</span>
+                        </div>
+                        <button class="filter-btn">
+                            <i class="fas fa-filter"></i>
+                            Filter
+                        </button>
+                        <button class="crossfade-btn" id="crossfadeBtn">
+                            <i class="fas fa-exchange-alt"></i>
+                            Crossfade
+                        </button>
+                    </div>
+                </header>
+
+                <div class="track-list">
+                    <div class="track-item" data-track-id="1">
+                        <div class="track-number">
+                            <span class="number">1</span>
+                            <div class="play-indicator">
+                                <div class="play-bars">
+                                    <div class="bar"></div>
+                                    <div class="bar"></div>
+                                    <div class="bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="track-info">
+                            <h4>Rhonda</h4>
+                            <p>Oliver Huntemann</p>
+                            <div class="track-tags">
+                                <span class="tag">Techno</span>
+                                <span class="tag energy">High Energy</span>
+                            </div>
+                        </div>
+                        <div class="track-waveform">
+                            <canvas class="waveform-canvas" width="200" height="40"></canvas>
+                        </div>
+                        <div class="track-duration">2:45</div>
+                        <div class="track-actions">
+                            <button class="action-btn play-btn">
+                                <i class="fas fa-play"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            <button class="action-btn like-btn">
+                                <i class="far fa-heart"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            <button class="action-btn karaoke-btn" title="Karaoke Mode">
+                                <i class="fas fa-microphone-alt"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            <button class="action-btn share-btn" title="Share to Room">
+                                <i class="fas fa-share-nodes"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            <button class="action-btn more-btn">
+                                <i class="fas fa-ellipsis-h"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="track-item" data-track-id="2">
+                        <div class="track-number">
+                            <span class="number">2</span>
+                            <div class="play-indicator">
+                                <div class="play-bars">
+                                    <div class="bar"></div>
+                                    <div class="bar"></div>
+                                    <div class="bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="track-info">
+                            <h4>Madness (Melle talks to...)</h4>
+                            <p>Olivier Huntemann</p>
+                            <div class="track-tags">
+                                <span class="tag">Electronic</span>
+                                <span class="tag mood">Intense</span>
+                            </div>
+                        </div>
+                        <div class="track-waveform">
+                            <canvas class="waveform-canvas" width="200" height="40"></canvas>
+                        </div>
+                        <div class="track-duration">3:14</div>
+                        <div class="track-actions">
+                            <button class="action-btn play-btn">
+                                <i class="fas fa-play"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            <button class="action-btn like-btn">
+                                <i class="far fa-heart"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            <button class="action-btn karaoke-btn" title="Karaoke Mode">
+                                <i class="fas fa-microphone-alt"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            <button class="action-btn share-btn" title="Share to Room">
+                                <i class="fas fa-share-nodes"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            <button class="action-btn more-btn">
+                                <i class="fas fa-ellipsis-h"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="track-item" data-track-id="3">
+                        <div class="track-number">
+                            <span class="number">3</span>
+                            <div class="play-indicator">
+                                <div class="play-bars">
+                                    <div class="bar"></div>
+                                    <div class="bar"></div>
+                                    <div class="bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="track-info">
+                            <h4>Heartbeat</h4>
+                            <p>Enrico</p>
+                            <div class="track-tags">
+                                <span class="tag">Deep House</span>
+                                <span class="tag energy">Medium Energy</span>
+                            </div>
+                        </div>
+                        <div class="track-waveform">
+                            <canvas class="waveform-canvas" width="200" height="40"></canvas>
+                        </div>
+                        <div class="track-duration">4:18</div>
+                        <div class="track-actions">
+                            <button class="action-btn play-btn">
+                                <i class="fas fa-play"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            <button class="action-btn like-btn">
+                                <i class="far fa-heart"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            <button class="action-btn karaoke-btn" title="Karaoke Mode">
+                                <i class="fas fa-microphone-alt"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            <button class="action-btn share-btn" title="Share to Room">
+                                <i class="fas fa-share-nodes"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            <button class="action-btn more-btn">
+                                <i class="fas fa-ellipsis-h"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="track-item" data-track-id="4">
+                        <div class="track-number">
+                            <span class="number">4</span>
+                            <div class="play-indicator">
+                                <div class="play-bars">
+                                    <div class="bar"></div>
+                                    <div class="bar"></div>
+                                    <div class="bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="track-info">
+                            <h4>Expand</h4>
+                            <p>Pleasurekraft</p>
+                            <div class="track-tags">
+                                <span class="tag">Progressive</span>
+                                <span class="tag mood">Uplifting</span>
+                            </div>
+                        </div>
+                        <div class="track-waveform">
+                            <canvas class="waveform-canvas" width="200" height="40"></canvas>
+                        </div>
+                        <div class="track-duration">5:12</div>
+                        <div class="track-actions">
+                            <button class="action-btn play-btn">
+                                <i class="fas fa-play"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            <button class="action-btn like-btn">
+                                <i class="far fa-heart"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            <button class="action-btn karaoke-btn" title="Karaoke Mode">
+                                <i class="fas fa-microphone-alt"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            <button class="action-btn share-btn" title="Share to Room">
+                                <i class="fas fa-share-nodes"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            <button class="action-btn more-btn">
+                                <i class="fas fa-ellipsis-h"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="track-item" data-track-id="5">
+                        <div class="track-number">
+                            <span class="number">5</span>
+                            <div class="play-indicator">
+                                <div class="play-bars">
+                                    <div class="bar"></div>
+                                    <div class="bar"></div>
+                                    <div class="bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="track-info">
+                            <h4>Empress</h4>
+                            <p>Snow Strippers</p>
+                            <div class="track-tags">
+                                <span class="tag">Ambient</span>
+                                <span class="tag energy">Low Energy</span>
+                            </div>
+                        </div>
+                        <div class="track-waveform">
+                            <canvas class="waveform-canvas" width="200" height="40"></canvas>
+                        </div>
+                        <div class="track-duration">3:45</div>
+                        <div class="track-actions">
+                            <button class="action-btn play-btn">
+                                <i class="fas fa-play"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            <button class="action-btn like-btn">
+                                <i class="far fa-heart"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            <button class="action-btn karaoke-btn" title="Karaoke Mode">
+                                <i class="fas fa-microphone-alt"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            <button class="action-btn share-btn" title="Share to Room">
+                                <i class="fas fa-share-nodes"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            <button class="action-btn more-btn">
+                                <i class="fas fa-ellipsis-h"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="track-item" data-track-id="6">
+                        <div class="track-number">
+                            <span class="number">6</span>
+                            <div class="play-indicator">
+                                <div class="play-bars">
+                                    <div class="bar"></div>
+                                    <div class="bar"></div>
+                                    <div class="bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="track-info">
+                            <h4>Books Theme</h4>
+                            <p>Artist Name</p>
+                            <div class="track-tags">
+                                <span class="tag">Lo-Fi</span>
+                                <span class="tag mood">Relaxing</span>
+                            </div>
+                        </div>
+                        <div class="track-waveform">
+                            <canvas class="waveform-canvas" width="200" height="40"></canvas>
+                        </div>
+                        <div class="track-duration">4:22</div>
+                        <div class="track-actions">
+                            <button class="action-btn play-btn">
+                                <i class="fas fa-play"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            <button class="action-btn like-btn">
+                                <i class="far fa-heart"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            <button class="action-btn karaoke-btn" title="Karaoke Mode">
+                                <i class="fas fa-microphone-alt"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            <button class="action-btn share-btn" title="Share to Room">
+                                <i class="fas fa-share-nodes"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                            <button class="action-btn more-btn">
+                                <i class="fas fa-ellipsis-h"></i>
+                                <div class="btn-ripple"></div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Collaborative Queue -->
+                <div class="collaborative-section">
+                    <h3>
+                        <i class="fas fa-users"></i>
+                        Friends in Session
+                    </h3>
+                    <div class="friend-avatars">
+                        <div class="friend-avatar">
+                            <div class="avatar-img">J</div>
+                            <div class="listening-indicator"></div>
+                        </div>
+                        <div class="friend-avatar">
+                            <div class="avatar-img">M</div>
+                            <div class="listening-indicator"></div>
+                        </div>
+                        <div class="friend-avatar">
+                            <div class="avatar-img">S</div>
+                            <div class="listening-indicator"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Expanded Cue Player View -->
+    <div class="cue-view" id="cueView" style="display: none;">
+        <div class="cue-container">
+            <!-- Close Button -->
+            <button class="close-cue-btn" id="closeCueBtn">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="cue-layout">
+                <!-- Left Section - Now Playing -->
+                <div class="now-playing-section">
+                    <div class="cue-header">
+                        <h1>NOW PLAYING</h1>
+                        <div class="listening-room-indicator">
+                            <div class="room-pulse"></div>
+                            <span>3 friends listening</span>
+                        </div>
+                    </div>
+
+                    <div class="circular-visualizer">
+                        <div class="visualizer-ring">
+                            <div class="visualizer-dots"></div>
+                            <div class="visualizer-center">
+                                <div class="album-art" id="albumArt">
+                                    <i class="fas fa-music"></i>
+                                    <div class="album-glow"></div>
+                                </div>
+                            </div>
+                            <!-- Gesture Control Area -->
+                            <div class="gesture-area" id="gestureArea">
+                                <div class="gesture-hint">Tap to play/pause</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="current-track-info" id="currentTrackInfo">
+                        <h3 id="currentTrackTitle">Select a song to play</h3>
+                        <p id="currentTrackArtist">Choose from the playlist</p>
+                        
+                        <!-- Real-time Lyrics -->
+                        <div class="lyrics-display" id="lyricsDisplay">
+                            <div class="lyric-line active">Electronic beats fill the air</div>
+                            <div class="lyric-line">Madness takes control tonight</div>
+                            <div class="lyric-line">Feel the rhythm in your soul</div>
+                        </div>
+
+                        <div class="track-progress">
+                            <span id="currentTime">0:00</span>
+                            <div class="progress-bar" id="progressBar">
+                                <div class="progress-fill" id="progressFill"></div>
+                                <div class="progress-handle" id="progressHandle"></div>
+                            </div>
+                            <span id="totalTime">0:00</span>
+                        </div>
+
+                        <!-- Audio Effects Panel -->
+                        <div class="audio-effects">
+                            <button class="effect-btn" id="reverbBtn">
+                                <i class="fas fa-water"></i>
+                                <span>Reverb</span>
+                            </button>
+                            <button class="effect-btn" id="bassBoostBtn">
+                                <i class="fas fa-volume-up"></i>
+                                <span>Bass+</span>
+                            </button>
+                            <button class="effect-btn" id="spatialBtn">
+                                <i class="fas fa-cube"></i>
+                                <span>3D Audio</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Section - Next Songs & Queue -->
+                <div class="next-songs-section">
+                    <div class="section-header">
+                        <h2>Up Next</h2>
+                        <div class="ai-badge">
+                            <i class="fas fa-robot"></i>
+                            AI Enhanced
+                        </div>
+                    </div>
+
+                    <div class="next-songs-list" id="nextSongsList">
+                        <!-- Next songs will be populated by JavaScript -->
+                    </div>
+
+                    <!-- Smart Queue -->
+                    <div class="queue-section">
+                        <div class="queue-header">
+                            <span>Smart Queue</span>
+                            <button class="shuffle-btn" id="shuffleBtn">
+                                <i class="fas fa-random"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="queue-list" id="queueList">
+                            <div class="queue-item" data-track-id="3">
+                                <div class="queue-album">
+                                    <i class="fas fa-music"></i>
+                                    <div class="queue-glow"></div>
+                                </div>
+                                <div class="queue-info">
+                                    <h4>Heartbeat</h4>
+                                    <p>Enrico</p>
+                                    <div class="ai-suggestion">
+                                        <i class="fas fa-sparkles"></i>
+                                        Perfect match for your mood
+                                    </div>
+                                </div>
+                                <div class="queue-actions">
+                                    <button class="queue-btn move-up">
+                                        <i class="fas fa-arrow-up"></i>
+                                    </button>
+                                    <button class="queue-btn remove">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="queue-item" data-track-id="5">
+                                <div class="queue-album">
+                                    <i class="fas fa-music"></i>
+                                    <div class="queue-glow"></div>
+                                </div>
+                                <div class="queue-info">
+                                    <h4>Empress</h4>
+                                    <p>Snow Strippers</p>
+                                    <div class="ai-suggestion">
+                                        <i class="fas fa-clock"></i>
+                                        Great for evening vibes
+                                    </div>
+                                </div>
+                                <div class="queue-actions">
+                                    <button class="queue-btn move-up">
+                                        <i class="fas fa-arrow-up"></i>
+                                    </button>
+                                    <button class="queue-btn remove">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sleep Timer -->
+                        <div class="sleep-timer" id="sleepTimer">
+                            <div class="timer-header">
+                                <i class="fas fa-moon"></i>
+                                <span>Sleep Timer</span>
+                                <button class="timer-toggle" id="timerToggle">OFF</button>
+                            </div>
+                            <div class="timer-options">
+                                <button class="timer-btn" data-minutes="15">15m</button>
+                                <button class="timer-btn" data-minutes="30">30m</button>
+                                <button class="timer-btn" data-minutes="60">1h</button>
+                                <button class="timer-btn custom" data-minutes="custom">Custom</button>
+                            </div>
+                            <div class="timer-display" id="timerDisplay">
+                                <span class="timer-countdown">--:--</span>
+                                <div class="fade-indicator">Gradual fade enabled</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Karaoke Mode Overlay -->
+    <div class="karaoke-overlay" id="karaokeOverlay">
+        <div class="karaoke-header">
+            <h2>🎤 Karaoke Mode</h2>
+            <button class="close-karaoke" id="closeKaraoke">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="karaoke-lyrics">
+            <div class="lyric-line karaoke-active">Electronic beats fill the air</div>
+            <div class="lyric-line">Madness takes control tonight</div>
+            <div class="lyric-line">Feel the rhythm in your soul</div>
+            <div class="lyric-line">Dance until the morning light</div>
+        </div>
+        <div class="karaoke-controls">
+            <button class="karaoke-btn" id="pitchDown">
+                <i class="fas fa-minus"></i>
+                Pitch
+            </button>
+            <button class="karaoke-btn" id="vocalRemove">
+                <i class="fas fa-microphone-slash"></i>
+                Remove Vocals
+            </button>
+            <button class="karaoke-btn" id="pitchUp">
+                <i class="fas fa-plus"></i>
+                Pitch
+            </button>
+        </div>
+    </div>
+
+    <!-- Social Room Overlay -->
+    <div class="social-room-overlay" id="socialRoomOverlay">
+        <div class="room-header">
+            <h2>🎵 Listening Room: Chill Vibes</h2>
+            <div class="room-stats">
+                <span>👥 12 listeners</span>
+                <span>🎧 3 friends</span>
+            </div>
+            <button class="close-room" id="closeRoom">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="room-content">
+            <div class="room-chat">
+                <div class="chat-messages">
+                    <div class="chat-message">
+                        <span class="username">John:</span>
+                        <span class="message">This track is amazing! 🔥</span>
+                    </div>
+                    <div class="chat-message">
+                        <span class="username">Sarah:</span>
+                        <span class="message">Perfect for studying</span>
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" placeholder="Type a message...">
+                    <button><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+            <div class="room-queue">
+                <h3>Room Queue</h3>
+                <div class="room-queue-list">
+                    <div class="room-queue-item">
+                        <span>Next: Heartbeat - Enrico</span>
+                        <span class="added-by">Added by Mike</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
